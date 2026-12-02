@@ -32,6 +32,9 @@ dev = [
   "ruff>=0.8",
   "mypy>=1.13",
   "pre-commit>=4",
+  "actionlint-py>=1.7",
+  "build>=1.2",
+  "twine>=6",
 ]
 docs = [
   "mkdocs>=1.6",

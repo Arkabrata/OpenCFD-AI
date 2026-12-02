@@ -103,7 +103,8 @@ docs/             MkDocs site: math/, adr/ (architecture decisions), research/
 
 ## Contributing, licence and citation
 
-- Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md). CI/CD pipelines and the release
+  process are described in [RELEASING.md](RELEASING.md).
 - Licence: code is under the [Apache License 2.0](LICENSE). Generated datasets will be
   released under CC-BY-4.0. Third-party tools keep their own licences (see ADR-0009).
 - Citation: if you use this project, please cite it via [CITATION.cff](CITATION.cff), and
