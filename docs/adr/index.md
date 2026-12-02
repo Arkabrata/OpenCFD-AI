@@ -1,0 +1,23 @@
+# Architecture decision records
+
+An ADR records one significant decision. Each ADR covers:
+- the context;
+- the alternatives considered;
+- the consequences.
+
+ADRs are immutable once accepted. To change a decision, add a new ADR that supersedes the
+old one.
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-initial-benchmark.md) | Initial benchmark: DFG confined cylinder | Accepted |
+| [0002](0002-cfd-solver.md) | Ground-truth CFD solver: FEniCSx | Accepted |
+| [0003](0003-grid-representation.md) | Regular-grid representation of fields and geometry | Accepted |
+| [0004](0004-nondimensionalisation.md) | Non-dimensional model inputs: Re + geometry | Accepted |
+| [0005](0005-fno-from-scratch.md) | Implement FNO from scratch, test against `neuraloperator` | Accepted |
+| [0006](0006-data-storage.md) | HDF5 for datasets | Accepted |
+| [0007](0007-experiment-tooling.md) | Hydra + MLflow; Optuna later; DVC deferred | Accepted |
+| [0008](0008-derived-quantities.md) | Derived quantities and forces computed from predicted fields | Accepted |
+| [0009](0009-licensing.md) | Apache-2.0 core; copyleft tools isolated | Accepted |
+
+**Template:** Status · Context · Decision · Alternatives considered · Consequences.

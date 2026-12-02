@@ -1,0 +1,46 @@
+site_name: OpenCFD-AI
+site_description: Neural-operator surrogates for incompressible flow, validated against conventional CFD.
+repo_url: https://github.com/Arkabrata/OpenCFD-AI
+repo_name: Arkabrata/OpenCFD-AI
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Mathematics:
+      - Governing equations: math/governing-equations.md
+      - Non-dimensionalisation: math/nondimensionalisation.md
+      - Boundary conditions: math/boundary-conditions.md
+      - Aerodynamic forces: math/forces.md
+      - Validation benchmark: math/benchmark.md
+  - Architecture decisions:
+      - Index: adr/index.md
+      - 0001 Initial benchmark: adr/0001-initial-benchmark.md
+      - 0002 CFD solver: adr/0002-cfd-solver.md
+      - 0003 Grid representation: adr/0003-grid-representation.md
+      - 0004 Non-dimensionalisation: adr/0004-nondimensionalisation.md
+      - 0005 FNO from scratch: adr/0005-fno-from-scratch.md
+      - 0006 Data storage: adr/0006-data-storage.md
+      - 0007 Experiment tooling: adr/0007-experiment-tooling.md
+      - 0008 Derived quantities: adr/0008-derived-quantities.md
+      - 0009 Licensing: adr/0009-licensing.md
+  - Research:
+      - Reading list: research/reading-list.md

@@ -1,0 +1,33 @@
+name: Bug report
+description: Something is broken or produces a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the full error message or the incorrect output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: For physics or numerics issues, cite the reference value or analytical result.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Code, config or command, plus the dataset or checkpoint version.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, opencfd version, device (CPU/MPS/CUDA)
+    validations:
+      required: true

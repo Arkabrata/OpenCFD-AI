@@ -1,0 +1,29 @@
+name: Feature or research proposal
+description: Propose a new capability, model, dataset or experiment
+labels: [enhancement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: What problem does this solve, and for whom (engineers, researchers, students)?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the approach. Cite relevant papers.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How would we validate it?
+      description: Metrics, reference results or tests that would show it works.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

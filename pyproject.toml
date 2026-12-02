@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opencfd-ai"
+version = "0.0.1.dev0"
+description = "Neural-operator surrogates for incompressible Navier-Stokes flow, validated against conventional CFD."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Arkabrata" }]
+keywords = ["cfd", "neural-operator", "fno", "pino", "scientific-machine-learning", "navier-stokes"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+# Core dependencies are added only when code actually needs them (see CONTRIBUTING.md).
+dependencies = [
+  "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-cov>=5",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "pre-commit>=4",
+]
+docs = [
+  "mkdocs>=1.6",
+  "mkdocs-material>=9.5",
+  "pymdown-extensions>=10",
+]
+
+[project.urls]
+Repository = "https://github.com/Arkabrata/OpenCFD-AI"
+Issues = "https://github.com/Arkabrata/OpenCFD-AI/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opencfd"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "N",        # pep8-naming
+  "SIM",      # simplify
+  "NPY",      # numpy-specific
+  "RUF",      # ruff-specific
+  "PT",       # pytest style
+]
+# Allow Greek letters and maths symbols in docstrings/comments (ρ, ν, ∇ ...).
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["N802", "N806"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+files = ["src", "tests"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+markers = [
+  "slow: long-running tests (deselect with -m 'not slow')",
+  "sim: requires the FEniCSx simulation environment",
+]
