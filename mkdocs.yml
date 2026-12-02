@@ -42,5 +42,6 @@ nav:
       - 0007 Experiment tooling: adr/0007-experiment-tooling.md
       - 0008 Derived quantities: adr/0008-derived-quantities.md
       - 0009 Licensing: adr/0009-licensing.md
+      - 0010 Steady solver details: adr/0010-steady-solver-details.md
   - Research:
       - Reading list: research/reading-list.md

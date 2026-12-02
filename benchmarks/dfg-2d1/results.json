@@ -1,0 +1,145 @@
+{
+  "case": "DFG 2D-1 (Sch\u00e4fer & Turek 1996), steady, Re = 20",
+  "generated_utc": "2026-12-02T08:41:27+00:00",
+  "git_sha": "f7abeb5d0bfc4607f9486b9e39d5ec93e0a700363e5feb470293aaa6234196a3",
+  "environment": {
+    "dolfinx": "0.11.0",
+    "python": "3.12.16",
+    "machine": "arm64",
+    "processor": "arm",
+    "system": "Darwin 24.6.0",
+    "mpi_ranks": 1
+  },
+  "discretisation": "Taylor-Hood P2-P1, quadratic geometry, Newton + MUMPS LU",
+  "solver_options": {
+    "snes_rtol": 1e-10,
+    "snes_atol": 1e-10,
+    "max_iterations": 30,
+    "linear_solver": "mumps"
+  },
+  "refinement_ratio": 2.0,
+  "levels": [
+    {
+      "level": 0,
+      "h_obstacle": 0.009817477042468103,
+      "reynolds_number": 20.0,
+      "mean_velocity": 0.19999999999999998,
+      "num_cells": 3631,
+      "num_dofs": 16807,
+      "newton_iterations": 5,
+      "converged": true,
+      "converged_reason": 2,
+      "wall_time_s": 1.3474278330104426,
+      "drag_volume": 5.578514793804092,
+      "lift_volume": 0.010841975611288418,
+      "drag_surface": 5.571109385633593,
+      "lift_surface": 0.019516399546698007,
+      "delta_p": 0.11764272545470038
+    },
+    {
+      "level": 1,
+      "h_obstacle": 0.004908738521234052,
+      "reynolds_number": 20.0,
+      "mean_velocity": 0.19999999999999998,
+      "num_cells": 14150,
+      "num_dofs": 64605,
+      "newton_iterations": 5,
+      "converged": true,
+      "converged_reason": 2,
+      "wall_time_s": 2.9977804579539225,
+      "drag_volume": 5.579466072708822,
+      "lift_volume": 0.010627711914042305,
+      "drag_surface": 5.576739900584771,
+      "lift_surface": 0.011547454116149465,
+      "delta_p": 0.1175629127756042
+    },
+    {
+      "level": 2,
+      "h_obstacle": 0.002454369260617026,
+      "reynolds_number": 20.0,
+      "mean_velocity": 0.19999999999999998,
+      "num_cells": 56724,
+      "num_dofs": 257108,
+      "newton_iterations": 5,
+      "converged": true,
+      "converged_reason": 2,
+      "wall_time_s": 6.917057582992129,
+      "drag_volume": 5.5795306535957625,
+      "lift_volume": 0.010618772834417076,
+      "drag_surface": 5.579140335480983,
+      "lift_surface": 0.010995224378568126,
+      "delta_p": 0.1175203374547401
+    },
+    {
+      "level": 3,
+      "h_obstacle": 0.001227184630308513,
+      "reynolds_number": 20.0,
+      "mean_velocity": 0.19999999999999998,
+      "num_cells": 225863,
+      "num_dofs": 1020081,
+      "newton_iterations": 5,
+      "converged": true,
+      "converged_reason": 2,
+      "wall_time_s": 50.978906417032704,
+      "drag_volume": 5.57953496882871,
+      "lift_volume": 0.010618940046927624,
+      "drag_surface": 5.579495559055728,
+      "lift_surface": 0.010613666847918446,
+      "delta_p": 0.11751785861517185
+    }
+  ],
+  "convergence": {
+    "drag_volume": {
+      "observed_order": 3.9035969075890913,
+      "richardson_estimate": 5.579535277814578,
+      "relative_change_finest_pair": 7.734036925959192e-07
+    },
+    "lift_volume": {
+      "observed_order": null,
+      "richardson_estimate": null,
+      "relative_change_finest_pair": 1.574662911825205e-05
+    },
+    "delta_p": {
+      "observed_order": 4.10228059504779,
+      "richardson_estimate": 0.11751770536866725,
+      "relative_change_finest_pair": 2.1093301030660837e-05
+    },
+    "drag_surface": {
+      "observed_order": 2.7564965724554042,
+      "richardson_estimate": 5.579557256244048,
+      "relative_change_finest_pair": 6.366589434197825e-05
+    },
+    "lift_surface": {
+      "observed_order": 0.5333679784018517,
+      "richardson_estimate": null,
+      "relative_change_finest_pair": 0.035949642674577724
+    }
+  },
+  "acceptance": {
+    "drag": {
+      "value": 5.57953496882871,
+      "band": [
+        5.57,
+        5.59
+      ],
+      "pass": true
+    },
+    "lift": {
+      "value": 0.010618940046927624,
+      "band": [
+        0.0104,
+        0.011
+      ],
+      "pass": true
+    },
+    "delta_p": {
+      "value": 0.11751785861517185,
+      "band": [
+        0.1172,
+        0.1176
+      ],
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

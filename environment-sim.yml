@@ -1,0 +1,22 @@
+# Simulation environment: FEniCSx (LGPL-3.0) + gmsh (GPL-2.0+). See ADR-0002 and ADR-0009.
+# This is separate from the core package environment; the core never imports these tools.
+#
+#   conda env create -f environment-sim.yml
+#   conda activate opencfd-sim
+#   pip install -e ".[dev]" --no-deps   # core package on top, without re-resolving deps
+name: opencfd-sim
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - fenics-dolfinx=0.11.0
+  - mpich
+  - gmsh
+  - python-gmsh
+  - numpy>=2.0
+  - scipy
+  - matplotlib
+  - pytest>=8
+  - pytest-cov
+  - ruff
+  - mypy
