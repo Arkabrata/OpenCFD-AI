@@ -19,5 +19,6 @@ old one.
 | [0007](0007-experiment-tooling.md) | Hydra + MLflow; Optuna later; DVC deferred | Accepted |
 | [0008](0008-derived-quantities.md) | Derived quantities and forces computed from predicted fields | Accepted |
 | [0009](0009-licensing.md) | Apache-2.0 core; copyleft tools isolated | Accepted |
+| [0010](0010-steady-solver-details.md) | Steady solver details and mesh family | Accepted |
 
 **Template:** Status · Context · Decision · Alternatives considered · Consequences.

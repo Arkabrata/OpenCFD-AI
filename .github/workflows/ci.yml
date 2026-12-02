@@ -39,6 +39,24 @@ jobs:
       - name: Pytest
         run: pytest -m "not slow and not sim" --cov=opencfd --cov-report=term-missing
 
+  sim:
+    name: solver tests (FEniCSx)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}  # login shell so the conda env is active
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment-sim.yml
+          activate-environment: opencfd-sim
+      - name: Install package
+        run: pip install -e . --no-deps
+      - name: Solver tests
+        run: pytest -m sim
+
   docs:
     name: docs build
     runs-on: ubuntu-latest

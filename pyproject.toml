@@ -70,6 +70,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["N802", "N806"]
+# FEM convention: function spaces V, W, residual F, height H.
+"src/opencfd/simulation/**" = ["N806"]
 
 # ---------------------------------------------------------------- mypy
 [tool.mypy]
@@ -77,6 +79,11 @@ python_version = "3.11"
 strict = true
 warn_unreachable = true
 files = ["src", "tests"]
+
+# The simulation stack (ADR-0009) ships without type stubs and is absent from the core env.
+[[tool.mypy.overrides]]
+module = ["dolfinx.*", "ufl.*", "basix.*", "gmsh", "mpi4py.*", "petsc4py.*"]
+ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
