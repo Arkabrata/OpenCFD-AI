@@ -35,6 +35,9 @@ checkpoints/
 *.ckpt
 *.onnx
 
+# Per-run logs of benchmark scripts (results are committed, logs are not)
+benchmarks/*/logs/
+
 # Notebooks
 .ipynb_checkpoints/
 

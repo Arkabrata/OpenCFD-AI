@@ -1,0 +1,238 @@
+{
+  "case": "DFG 2D-2 (Sch\u00e4fer & Turek 1996), periodic, Re = 100",
+  "generated_utc": "2026-12-02T17:16:26+00:00",
+  "git_sha": "5c0099646843a910f9640c55e5918589ac74b360af809882175ef5cf3f46cfbb-dirty",
+  "environment": {
+    "dolfinx": "0.11.0",
+    "python": "3.12.16",
+    "machine": "arm64",
+    "system": "Darwin 24.6.0",
+    "mpi_ranks": 1
+  },
+  "scheme": "BDF2/EXT2 semi-implicit, Taylor-Hood P2-P1, quadratic geometry, MUMPS LU",
+  "t_end": 10.0,
+  "ramp_time": 1.0,
+  "statistics_periods": 5,
+  "reference_case": "L2_dt0.0025",
+  "time_step_study": [
+    {
+      "case": "L1_dt0.01",
+      "level": 1,
+      "dt": 0.01,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.01,
+        "num_steps": 1000,
+        "num_cells": 14150,
+        "num_dofs": 64605,
+        "wall_time_s": 1012.057284999988,
+        "max_cfl": 5.783238493189894
+      },
+      "dolfinx": "0.11.0",
+      "drag_max": 3.271410304017536,
+      "drag_mean": 3.233261660975272,
+      "lift_max": 1.065442897102912,
+      "lift_min": -1.1001215516153025,
+      "lift_amplitude": 1.0827822243591072,
+      "strouhal": 0.30626665111122914,
+      "lift_period": 0.3265128594222368,
+      "lift_peak_spread": 7.46447835541332e-05,
+      "drag_periods_used": 10
+    },
+    {
+      "case": "L1_dt0.005",
+      "level": 1,
+      "dt": 0.005,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.005,
+        "num_steps": 2000,
+        "num_cells": 14150,
+        "num_dofs": 64605,
+        "wall_time_s": 1953.330554666929,
+        "max_cfl": 2.8826888815951603
+      },
+      "dolfinx": "0.11.0",
+      "drag_max": 3.238150293430408,
+      "drag_mean": 3.205096691977704,
+      "lift_max": 1.005783580687421,
+      "lift_min": -1.0402940306194068,
+      "lift_amplitude": 1.0230388056534139,
+      "strouhal": 0.3032302964863822,
+      "lift_period": 0.32978235077012136,
+      "lift_peak_spread": 6.656028936044586e-05,
+      "drag_periods_used": 10
+    },
+    {
+      "case": "L1_dt0.0025",
+      "level": 1,
+      "dt": 0.0025,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.0025,
+        "num_steps": 4000,
+        "num_cells": 14150,
+        "num_dofs": 64605,
+        "wall_time_s": 1231.1478293340188,
+        "max_cfl": 1.439920801323611
+      },
+      "dolfinx": "0.11.0",
+      "diameter": 0.1,
+      "mean_velocity": 1.0,
+      "drag_max": 3.2294249798251258,
+      "drag_mean": 3.1975943159970264,
+      "drag_periods_used": 10,
+      "lift_max": 0.9904653990051884,
+      "lift_min": -1.0249189533424214,
+      "lift_amplitude": 1.007692176173805,
+      "strouhal": 0.3022222868110773,
+      "lift_period": 0.3308822822272905,
+      "lift_peak_spread": 7.9869925670764e-05
+    }
+  ],
+  "mesh_study": [
+    {
+      "case": "L0_dt0.0025",
+      "level": 0,
+      "dt": 0.0025,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.0025,
+        "num_steps": 4000,
+        "num_cells": 3631,
+        "num_dofs": 16807,
+        "wall_time_s": 886.8678997079842,
+        "max_cfl": 0.6672948333728441
+      },
+      "dolfinx": "0.11.0",
+      "drag_max": 3.2267878619859403,
+      "drag_mean": 3.196083157973676,
+      "lift_max": 0.97807660575927,
+      "lift_min": -1.0040466737773386,
+      "lift_amplitude": 0.9910616397683043,
+      "strouhal": 0.30163870478405574,
+      "lift_period": 0.3315224419611216,
+      "lift_peak_spread": 8.65713190838776e-05,
+      "drag_periods_used": 10
+    },
+    {
+      "case": "L1_dt0.0025",
+      "level": 1,
+      "dt": 0.0025,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.0025,
+        "num_steps": 4000,
+        "num_cells": 14150,
+        "num_dofs": 64605,
+        "wall_time_s": 1231.1478293340188,
+        "max_cfl": 1.439920801323611
+      },
+      "dolfinx": "0.11.0",
+      "diameter": 0.1,
+      "mean_velocity": 1.0,
+      "drag_max": 3.2294249798251258,
+      "drag_mean": 3.1975943159970264,
+      "drag_periods_used": 10,
+      "lift_max": 0.9904653990051884,
+      "lift_min": -1.0249189533424214,
+      "lift_amplitude": 1.007692176173805,
+      "strouhal": 0.3022222868110773,
+      "lift_period": 0.3308822822272905,
+      "lift_peak_spread": 7.9869925670764e-05
+    },
+    {
+      "case": "L2_dt0.0025",
+      "level": 2,
+      "dt": 0.0025,
+      "diagnostics": {
+        "reynolds_number": 100.0,
+        "mean_velocity": 1.0,
+        "dt": 0.0025,
+        "num_steps": 4000,
+        "num_cells": 56724,
+        "num_dofs": 257108,
+        "wall_time_s": 4963.9576121671125,
+        "max_cfl": 2.966073950211204
+      },
+      "dolfinx": "0.11.0",
+      "diameter": 0.1,
+      "mean_velocity": 1.0,
+      "drag_max": 3.230510115438392,
+      "drag_mean": 3.1985994311761083,
+      "drag_periods_used": 10,
+      "lift_max": 0.9917288025862945,
+      "lift_min": -1.0264497108000796,
+      "lift_amplitude": 1.009089256693187,
+      "strouhal": 0.3022135530470025,
+      "lift_period": 0.3308918444979444,
+      "lift_peak_spread": 8.044498660903039e-05
+    }
+  ],
+  "time_step_convergence": {
+    "drag_max": {
+      "order": 1.930509737133324,
+      "extrapolated": 3.226321982565088,
+      "finest_change": -0.008725313605282281
+    },
+    "lift_max": {
+      "order": 1.9615023923198665,
+      "extrapolated": 0.9851735477374786,
+      "finest_change": -0.015318181682232535
+    },
+    "strouhal": {
+      "order": 1.5908308107153184,
+      "extrapolated": 0.30172134464848427,
+      "finest_change": -0.0010080096753048995
+    }
+  },
+  "mesh_convergence": {
+    "drag_max": {
+      "order": 1.2810866865586334,
+      "extrapolated": 3.2312688350161762,
+      "finest_change": 0.001085135613266175
+    },
+    "lift_max": {
+      "order": 3.2936481940992532,
+      "extrapolated": 0.9918722751887689,
+      "finest_change": 0.001263403581106104
+    },
+    "strouhal": {
+      "order": null,
+      "extrapolated": null,
+      "finest_change": -8.733764074841943e-06
+    }
+  },
+  "acceptance": {
+    "drag_max": {
+      "value": 3.230510115438392,
+      "band": [
+        3.22,
+        3.24
+      ],
+      "pass": true
+    },
+    "lift_max": {
+      "value": 0.9917288025862945,
+      "band": [
+        0.99,
+        1.01
+      ],
+      "pass": true
+    },
+    "strouhal": {
+      "value": 0.3022135530470025,
+      "band": [
+        0.295,
+        0.305
+      ],
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

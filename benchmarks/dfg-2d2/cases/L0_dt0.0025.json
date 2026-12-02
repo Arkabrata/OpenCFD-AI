@@ -1,0 +1,24 @@
+{
+  "case": "L0_dt0.0025",
+  "level": 0,
+  "dt": 0.0025,
+  "diagnostics": {
+    "reynolds_number": 100.0,
+    "mean_velocity": 1.0,
+    "dt": 0.0025,
+    "num_steps": 4000,
+    "num_cells": 3631,
+    "num_dofs": 16807,
+    "wall_time_s": 886.8678997079842,
+    "max_cfl": 0.6672948333728441
+  },
+  "dolfinx": "0.11.0",
+  "drag_max": 3.2267878666116303,
+  "drag_mean": 3.1960891213470006,
+  "lift_max": 0.9780765978830459,
+  "lift_min": -1.0040466811587976,
+  "lift_amplitude": 0.9910616395209217,
+  "strouhal": 0.3016387053212863,
+  "lift_period": 0.33152244137066694,
+  "lift_peak_spread": 8.655892189543839e-05
+}
