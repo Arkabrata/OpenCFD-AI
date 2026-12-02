@@ -62,6 +62,11 @@ jobs:
     defaults:
       run:
         shell: bash -el {0}  # login shell so the conda env is active
+    env:
+      PYTHONUNBUFFERED: "1"  # keep output if the process is killed
+      PYTHONFAULTHANDLER: "1"  # dump a traceback on fatal signals
+      OMP_NUM_THREADS: "1"
+      OPENCFD_REQUIRE_SIM: "1"  # solver tests fail, not skip, if dolfinx/gmsh are missing
     steps:
       - uses: actions/checkout@v7
       - uses: conda-incubator/setup-miniconda@v4
@@ -71,8 +76,16 @@ jobs:
           activate-environment: opencfd-sim
       - name: Install package
         run: pip install -e . --no-deps
+      - name: Diagnostics (simulation stack imports)
+        continue-on-error: true
+        run: |
+          python -c "from mpi4py import MPI; print(MPI.Get_library_version().splitlines()[0])"
+          python -c "import gmsh; print('gmsh', gmsh.__version__)"
+          python -c "import dolfinx; print('dolfinx', dolfinx.__version__)"
+      # Run under mpiexec rather than MPI singleton init: on GitHub runners the bare
+      # `pytest -m sim` process was terminated by SIGTERM (exit 143) before any output.
       - name: Solver tests
-        run: pytest -m sim
+        run: mpiexec -n 1 python -m pytest -m sim -v
 
   build:
     name: build package

@@ -5,13 +5,19 @@ Run with:  conda run -n opencfd-sim pytest -m sim
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 import numpy as np
 import pytest
 
-pytest.importorskip("dolfinx")
-pytest.importorskip("gmsh")
+if os.environ.get("OPENCFD_REQUIRE_SIM") == "1":
+    # In the CI solver job a missing simulation stack must fail loudly, not skip silently.
+    import dolfinx  # noqa: F401
+    import gmsh  # noqa: F401
+else:
+    pytest.importorskip("dolfinx")
+    pytest.importorskip("gmsh")
 
 from opencfd.geometry import DFG_CHANNEL, DFG_GEOMETRY, Circle, CylinderInChannel
 from opencfd.physics.nondim import mean_velocity_of_parabolic_profile
