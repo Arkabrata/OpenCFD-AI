@@ -14,7 +14,8 @@ dependencies:
   - gmsh
   - python-gmsh
   - numpy>=2.0
-  - scipy
+  - scipy>=1.15
+  - h5py=*=mpi_mpich*  # must match the MPI build of hdf5 that dolfinx uses
   - matplotlib
   - pytest>=8
   - pytest-cov

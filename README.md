@@ -29,7 +29,7 @@ tracked experiments; nothing is typed in by hand.
 | Phase | Scope | Weeks | Status |
 |---|---|---|---|
 | 0 | Research, maths, ADRs, repo infrastructure | 1 | Done |
-| 1 | FEniCSx solver, DFG validation, dataset v1 | 2–4 | In progress (steady and transient solvers) |
+| 1 | FEniCSx solver, DFG validation, dataset v1 | 2–4 | In progress (solvers validated; steady dataset v1) |
 | 2 | Baselines (mean, nearest neighbour, POD-RBF) + U-Net, evaluation suite | 5–6 | Planned |
 | 3 | Fourier Neural Operator, resolution study | 7–8 | Planned |
 | 4 | Physics-informed training (PINO); transient flow | 9–10 | Planned |
@@ -90,12 +90,22 @@ conda run -n opencfd-sim python scripts/validate_dfg_2d2.py all --jobs 5
 conda run -n opencfd-sim python scripts/find_shedding_onset.py all --jobs 6
 ```
 
+Steady dataset v1 (writes `data/steady-v1/`, git-ignored, and the report in
+`benchmarks/steady-dataset-v1/`; see the [dataset card](docs/datasets/steady-v1.md)):
+
+```bash
+conda run -n opencfd-sim python scripts/check_steady_stability.py all --jobs 7
+conda run -n opencfd-sim python scripts/generate_steady_dataset.py all --jobs 6
+conda run -n opencfd-sim python scripts/generate_steady_dataset.py merge
+conda run -n opencfd-sim python scripts/generate_steady_dataset.py report
+```
+
 ## Repository layout
 
 ```
-src/opencfd/      Python package: physics/, geometry/, evaluation/, simulation/ (sim env only);
-                  data, models, training, evaluation, inference, serve, viz added by phase
-scripts/          validation and study scripts (DFG 2D-1/2D-2, shedding onset)
+src/opencfd/      Python package: physics/, geometry/, data/, evaluation/, viz/,
+                  simulation/ (sim env only); models, training, inference, serve added by phase
+scripts/          validation, study and dataset-generation scripts
 benchmarks/       generated validation and benchmark results (never hand-edited)
 tests/            unit/ (core), sim/ (FEniCSx solver)
 docs/             MkDocs site: math/, adr/ (architecture decisions), research/
@@ -107,6 +117,7 @@ docs/             MkDocs site: math/, adr/ (architecture decisions), research/
 - [Non-dimensionalisation: why the inputs reduce to Re + geometry](docs/math/nondimensionalisation.md)
 - [Validation benchmark and acceptance bands](docs/math/benchmark.md)
 - [Architecture decision records](docs/adr/index.md)
+- [Dataset card: steady-v1](docs/datasets/steady-v1.md)
 
 ## Contributing, licence and citation
 

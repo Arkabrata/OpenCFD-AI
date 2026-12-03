@@ -1,0 +1,26 @@
+{
+  "case": "D-max_centred_Re30",
+  "geometry": "D-max_centred",
+  "reynolds": 30.0,
+  "diameter": 0.14,
+  "cx": 0.2,
+  "cy": 0.20500000000000002,
+  "blockage": 0.34146341463414637,
+  "offset_from_centreline": 2.7755575615628914e-17,
+  "mean_velocity": 0.21428571428571425,
+  "time_scale": 0.6533333333333335,
+  "steady_drag": 6.081446840249208,
+  "steady_lift": 7.317510322946206e-05,
+  "continuation_used": false,
+  "diagnostics": {
+    "reynolds_number": 30.0,
+    "mean_velocity": 0.21428571428571425,
+    "dt": 0.013066666666666671,
+    "num_steps": 3000,
+    "num_cells": 10401,
+    "num_dofs": 47747,
+    "wall_time_s": 1813.1693524578586,
+    "max_cfl": 1.2482164940744682
+  },
+  "dolfinx": "0.11.0"
+}
