@@ -1,0 +1,21 @@
+# Training entry point: `opencfd-train` (or `python -m opencfd.training.cli`).
+# Override anything on the command line, e.g.  opencfd-train train.epochs=50 model.base_channels=48
+defaults:
+  - data: steady_v1
+  - model: unet
+  - train: default
+  - _self_
+
+run_name: ${model.name}-s${train.seed}
+tracking:
+  enabled: true
+  experiment: ${data.name}
+  # Relative paths resolve against the directory the command is run from.
+  uri: sqlite:///mlruns/mlflow.db
+
+hydra:
+  run:
+    dir: outputs/${data.name}/${run_name}/${now:%Y-%m-%d_%H-%M-%S}
+  sweep:
+    dir: multirun/${data.name}/${now:%Y-%m-%d_%H-%M-%S}
+    subdir: ${run_name}

@@ -1,0 +1,9 @@
+name: steady-v1
+root: data/steady-v1
+grid: 512x96
+train_split: train
+val_split: val
+# Optional caps on the number of cases, for smoke tests.
+limit_train: null
+limit_val: null
+preload: false

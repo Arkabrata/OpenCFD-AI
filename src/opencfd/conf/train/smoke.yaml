@@ -1,0 +1,8 @@
+# A few epochs on a slice of the data: checks the pipeline end to end in minutes.
+defaults:
+  - default
+  - _self_
+epochs: 3
+batch_size: 4
+warmup_epochs: 0.5
+patience: null
