@@ -1,8 +1,8 @@
 {
   "dataset": "steady-v1",
-  "generated_utc": "2026-12-03T07:50:07+00:00",
-  "git_sha": "0c4e3cdff2111ae4d3ba2c5e56009a49bbd0d13b6f4e1c12893270594f331299-dirty",
-  "generator_git_sha": "0c4e3cdff2111ae4d3ba2c5e56009a49bbd0d13b6f4e1c12893270594f331299-dirty",
+  "generated_utc": "2026-12-03T07:52:12+00:00",
+  "git_sha": "2c57750b34a438b84a66d379fe68d54fea44debe160f1d9c843fa79b315328e5",
+  "generator_git_sha": "2c57750b34a438b84a66d379fe68d54fea44debe160f1d9c843fa79b315328e5",
   "environment": {
     "python": "3.12.16",
     "machine": "arm64",
@@ -121,27 +121,27 @@
     "steady-v1_train.h5": {
       "split": "train",
       "cases": 1000,
-      "sha256": "c3d35ec2ed7fadfabd6be6f2648bb7f028fa4cd3f3f8477cf000d61e05bd6b4e"
+      "sha256": "4fa1cf3b25c54cdee4a5eb747ad851c6043df712e47fdcd2e9f3c848c27f278a"
     },
     "steady-v1_val.h5": {
       "split": "val",
       "cases": 150,
-      "sha256": "00bbb6d2c7559397a0d9f4e542ac8314746a0ff0ea01f86b425e45f771af2593"
+      "sha256": "3be93659bfded7d4afedea539ddfd2a6b9d3246e81638c4b936943f26965212c"
     },
     "steady-v1_test.h5": {
       "split": "test",
       "cases": 150,
-      "sha256": "bca211dee4b20c70d93334962c25d8db0d71e0f5045d64e79c22dab3c5ce6e27"
+      "sha256": "039f384892d068377625d659528e46e98b09ba57fde7b25be7394d961332b9e0"
     },
     "steady-v1_ood_re.h5": {
       "split": "ood_re",
       "cases": 100,
-      "sha256": "9b186cd8e165610879f63646f9592cbe16eba6de33da96c50001d3ee1343e720"
+      "sha256": "a8da7f4e31122a90724fc101f9161e9a035baadbd0e6e64644b9acdabc7d50d4"
     },
     "steady-v1_ood_geometry.h5": {
       "split": "ood_geometry",
       "cases": 100,
-      "sha256": "5d10f62977a31f2bda668f2582bcd59020198582b177ae6f07bb5f63d6332d21"
+      "sha256": "68a1f5c2f237526253709997060628c9a4a8c90fe3aff8b839f3f73e8a7e9b03"
     }
   },
   "control_volumes_diameters": [

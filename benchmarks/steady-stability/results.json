@@ -1,7 +1,7 @@
 {
   "study": "Stability of the steady state over the steady dataset's geometry family",
-  "generated_utc": "2026-12-03T07:13:45+00:00",
-  "git_sha": "0c4e3cdff2111ae4d3ba2c5e56009a49bbd0d13b6f4e1c12893270594f331299-dirty",
+  "generated_utc": "2026-12-03T07:52:16+00:00",
+  "git_sha": "2c57750b34a438b84a66d379fe68d54fea44debe160f1d9c843fa79b315328e5-dirty",
   "environment": {
     "dolfinx": "0.11.0",
     "python": "3.12.16",
