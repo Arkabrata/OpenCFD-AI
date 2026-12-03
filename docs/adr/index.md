@@ -21,6 +21,8 @@ old one.
 | [0009](0009-licensing.md) | Apache-2.0 core; copyleft tools isolated | Accepted |
 | [0010](0010-steady-solver-details.md) | Steady solver details and mesh family | Accepted |
 | [0011](0011-transient-scheme.md) | Transient scheme: monolithic semi-implicit BDF2/EXT2 | Accepted |
-| [0012](0012-reynolds-ranges.md) | Reynolds-number ranges for the steady and transient datasets | Accepted |
+| [0012](0012-reynolds-ranges.md) | Reynolds-number ranges for the steady and transient datasets | Accepted; steady range superseded by 0014 |
+| [0013](0013-steady-dataset-design.md) | Steady dataset v1: parameter space, splits and generation | Accepted |
+| [0014](0014-steady-range-revision.md) | Steady Reynolds range lowered to [10, 30] | Accepted (supersedes the steady range of 0012) |
 
 **Template:** Status · Context · Decision · Alternatives considered · Consequences.

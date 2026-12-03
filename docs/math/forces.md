@@ -65,6 +65,9 @@ inside, so the volume integral may run over the whole rectangle, solid cells inc
 - The result depends somewhat on the placement of $\Gamma$. We report sensitivity over
   several rectangle sizes.
 
+Implementation: `opencfd.physics.forces` (steady form; Γ along grid lines, trapezoidal
+rule, second-order differences).
+
 ## The post-processing floor
 
 The control-volume (CV) method has its own discretisation error, so we keep two errors apart:

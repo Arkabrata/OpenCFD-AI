@@ -19,7 +19,7 @@ htmlcov/
 site/
 
 # Data, simulation output and experiment tracking (never committed; see docs/adr)
-data/
+/data/
 outputs/
 multirun/
 mlruns/

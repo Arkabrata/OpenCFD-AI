@@ -70,7 +70,37 @@ def test_growth_rate_ignores_saturated_phase() -> None:
     assert uncapped.r_squared < 0.95
 
 
+def test_growth_rate_ignores_round_off_floor() -> None:
+    """A damped oscillation that decays into a constant-amplitude noise floor."""
+    t = np.arange(0.0, 20.0, 2e-3)
+    sigma = -1.5
+    signal = 1e-2 * np.exp(sigma * t) * np.sin(2 * np.pi * 2.0 * t)
+    floor = 1e-9 * np.sin(2 * np.pi * 2.0 * t + 0.3)
+    y = signal + floor
+    g = oscillation_growth_rate(t, y, min_amplitude=1e-6)
+    assert g.rate == pytest.approx(sigma, rel=1e-2)
+    assert g.r_squared > 0.999
+    # Without the floor cut-off, the flat noise tail biases the rate towards zero.
+    assert oscillation_growth_rate(t, y).rate > 0.75 * sigma
+
+
 def test_growth_rate_needs_cycles() -> None:
     t = np.linspace(0.0, 1.0, 1001)
     with pytest.raises(ValueError, match="cycles"):
         oscillation_growth_rate(t, np.sin(2 * np.pi * 1.5 * t))
+
+
+def test_critical_reynolds_quadratic_and_bracket() -> None:
+    from opencfd.evaluation import critical_reynolds
+
+    re = np.array([40.0, 45.0, 50.0, 55.0, 60.0])
+    sigma = 0.01 * (re - 48.0) - 1e-4 * (re - 48.0) ** 2
+    est = critical_reynolds(re, sigma)
+    assert est is not None
+    assert est.quadratic == pytest.approx(48.0, abs=1e-9)
+    assert 45.0 < est.bracket < 50.0
+    assert est.spread == pytest.approx(abs(est.bracket - 48.0))
+    assert critical_reynolds(re, -np.ones(5)) is None
+    two = critical_reynolds(np.array([30.0, 40.0]), np.array([-0.1, 0.1]))
+    assert two is not None
+    assert two.quadratic == pytest.approx(35.0)

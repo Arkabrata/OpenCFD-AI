@@ -1,0 +1,38 @@
+{
+  "fitted_on": "train",
+  "grid": "512x96",
+  "fields": {
+    "names": [
+      "u",
+      "v",
+      "p"
+    ],
+    "mean": [
+      1.007416326052786,
+      5.773900816755044e-06,
+      0.5272389529040182
+    ],
+    "std": [
+      0.4469106355494675,
+      0.09636562159617787,
+      0.510522892793329
+    ],
+    "channel_axis": 1
+  },
+  "inputs": {
+    "names": [
+      "log_reynolds",
+      "sdf"
+    ],
+    "mean": [
+      2.8552531909942633,
+      0.8540184945735471
+    ],
+    "std": [
+      0.26903057859620766,
+      0.5808114816123751
+    ],
+    "channel_axis": 1
+  },
+  "note": "field statistics over fluid cells only; inputs over all cells"
+}

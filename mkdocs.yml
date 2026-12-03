@@ -45,5 +45,9 @@ nav:
       - 0010 Steady solver details: adr/0010-steady-solver-details.md
       - 0011 Transient scheme: adr/0011-transient-scheme.md
       - 0012 Reynolds ranges: adr/0012-reynolds-ranges.md
+      - 0013 Steady dataset design: adr/0013-steady-dataset-design.md
+      - 0014 Steady range revision: adr/0014-steady-range-revision.md
+  - Datasets:
+      - steady-v1: datasets/steady-v1.md
   - Research:
       - Reading list: research/reading-list.md
