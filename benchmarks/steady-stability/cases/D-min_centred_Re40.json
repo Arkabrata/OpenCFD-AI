@@ -1,0 +1,25 @@
+{
+  "case": "D-min_centred_Re40", "geometry": "D-min_centred",
+  "reynolds": 40.0,
+  "diameter": 0.06,
+  "cx": 0.2,
+  "cy": 0.20500000000000002,
+  "blockage": 0.14634146341463414,
+  "offset_from_centreline": 2.7755575615628914e-17,
+  "mean_velocity": 0.6666666666666667,
+  "time_scale": 0.08999999999999998,
+  "steady_drag": 3.2745044394448626,
+  "steady_lift": 5.016974781249391e-06,
+  "continuation_used": false,
+  "diagnostics": {
+    "reynolds_number": 40.0,
+    "mean_velocity": 0.6666666666666667,
+    "dt": 0.0017999999999999997,
+    "num_steps": 3000,
+    "num_cells": 22049,
+    "num_dofs": 100293,
+    "wall_time_s": 3733.115628166124,
+    "max_cfl": 0.9755316253671089
+  },
+  "dolfinx": "0.11.0"
+}

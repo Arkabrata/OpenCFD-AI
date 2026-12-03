@@ -112,6 +112,7 @@ def oscillation_growth_rate(
     t_start: float = 0.0,
     t_end: float | None = None,
     max_amplitude: float | None = None,
+    min_amplitude: float | None = None,
 ) -> GrowthRate:
     """Exponential growth rate of the oscillation envelope of ``y`` in ``[t_start, t_end]``.
 
@@ -121,6 +122,10 @@ def oscillation_growth_rate(
 
     ``max_amplitude`` keeps only the envelope samples before the amplitude first exceeds
     this value, i.e. the linear-growth phase before nonlinear saturation.
+
+    ``min_amplitude`` keeps only the samples before the amplitude first drops below this
+    value. A strongly damped oscillation eventually decays into round-off noise, whose
+    flat envelope would otherwise bias the fitted rate towards zero.
     """
     t = np.asarray(t, dtype=np.float64)
     y = np.asarray(y, dtype=np.float64)
@@ -140,6 +145,10 @@ def oscillation_growth_rate(
         above = np.flatnonzero(np.asarray(amps) > max_amplitude)
         if above.size:
             times, amps = times[: above[0]], amps[: above[0]]
+    if min_amplitude is not None:
+        below = np.flatnonzero(np.asarray(amps) < min_amplitude)
+        if below.size:
+            times, amps = times[: below[0]], amps[: below[0]]
     if len(times) < 3:
         raise ValueError(f"need at least 3 oscillation cycles in the window, found {len(times)}")
     tt, la = np.asarray(times), np.log(np.asarray(amps))

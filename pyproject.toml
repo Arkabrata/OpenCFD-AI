@@ -23,10 +23,16 @@ classifiers = [
 # Core dependencies are added only when code actually needs them (see CONTRIBUTING.md).
 dependencies = [
   "numpy>=2.0",
+  "scipy>=1.15",  # quasi-random sampling (qmc.Sobol with rng=), nearest-neighbour fill
+  "h5py>=3.10",   # dataset storage (ADR-0006)
 ]
 
 [project.optional-dependencies]
+viz = [
+  "matplotlib>=3.8",
+]
 dev = [
+  "matplotlib>=3.8",
   "pytest>=8",
   "pytest-cov>=5",
   "ruff>=0.8",
@@ -83,9 +89,14 @@ strict = true
 warn_unreachable = true
 files = ["src", "tests"]
 
-# The simulation stack (ADR-0009) ships without type stubs and is absent from the core env.
+# The simulation stack (ADR-0009) ships without type stubs and is absent from the core env;
+# SciPy and h5py ship without inline types.
 [[tool.mypy.overrides]]
-module = ["dolfinx.*", "ufl.*", "basix.*", "gmsh", "mpi4py.*", "petsc4py.*"]
+module = [
+  "dolfinx.*", "ufl.*", "basix.*", "gmsh", "mpi4py.*", "petsc4py.*",
+  # Untyped core dependencies.
+  "scipy.*", "h5py.*",
+]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------- pytest

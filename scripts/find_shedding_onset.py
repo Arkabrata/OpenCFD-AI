@@ -70,54 +70,21 @@ def run_case(re: float) -> dict[str, Any]:
     import dolfinx
 
     from opencfd.geometry import DFG_GEOMETRY
-    from opencfd.simulation.common import Fluid, mesh_cylinder_channel
-    from opencfd.simulation.mesh import MeshSizes
-    from opencfd.simulation.steady import solve_steady
-    from opencfd.simulation.transient import TransientOptions, solve_transient
+    from opencfd.simulation.stability import PerturbationSettings, perturbed_lift_history
 
-    fluid = Fluid()
-    cyl = DFG_GEOMETRY.cylinder
-    u_mean = re * fluid.kinematic_viscosity / cyl.diameter
-    t_ref = cyl.diameter / u_mean
-    mesh_data = mesh_cylinder_channel(DFG_GEOMETRY, MeshSizes.for_level(DFG_GEOMETRY, MESH_LEVEL))
-
-    # Steady base state, with continuation from Re = 20 if Newton from rest fails.
-    steady = solve_steady(mesh_data, DFG_GEOMETRY, u_mean, fluid=fluid)
-    if not steady.diagnostics.converged:
-        guess = None
-        for r in np.linspace(20.0, re, 5):
-            guess = solve_steady(
-                mesh_data,
-                DFG_GEOMETRY,
-                r * fluid.kinematic_viscosity / cyl.diameter,
-                fluid=fluid,
-                initial_guess=guess,
-            )
-        steady = guess
-    if steady is None or not steady.diagnostics.converged:
-        raise RuntimeError(f"steady solve failed at Re={re}")
-    base = steady.forces_volume()
-
-    # Antisymmetric wake perturbation: a Gaussian blob of cross-stream velocity.
-    x0, y0, width = cyl.cx + 1.5 * cyl.diameter, cyl.cy, 0.5 * cyl.diameter
-
-    def perturbation(x: np.ndarray[Any, Any]) -> np.ndarray[Any, Any]:
-        blob = np.exp(-((x[0] - x0) ** 2 + (x[1] - y0) ** 2) / width**2)
-        return np.vstack([np.zeros(x.shape[1]), PERTURBATION * u_mean * blob])
-
-    options = TransientOptions(dt=DT_CONVECTIVE * t_ref, t_end=T_CONVECTIVE * t_ref)
-    result = solve_transient(
-        mesh_data,
-        DFG_GEOMETRY,
-        u_mean,
-        options,
-        fluid=fluid,
-        initial_state=steady.w,
-        perturbation=perturbation,
-        progress=lambda s, t, d, lft: print(f"[Re={re:g}] t*={t / t_ref:5.1f} Cl={lft:+.3e}"),
-        progress_every=500,
+    settings = PerturbationSettings(
+        mesh_level=MESH_LEVEL,
+        dt_convective=DT_CONVECTIVE,
+        t_end_convective=T_CONVECTIVE,
+        amplitude=PERTURBATION,
     )
-    t, _, cl = result.history.arrays()
+    run = perturbed_lift_history(
+        DFG_GEOMETRY,
+        re,
+        settings,
+        progress=lambda t, lift: print(f"[Re={re:g}] t*={t:5.1f} Cl={lift:+.3e}"),
+    )
+    t, cl, t_ref = run.time, run.lift, run.time_scale
     # Save the raw history first: the fit is redone from it in report(), so a fitting
     # problem never costs a re-run.
     (OUT / "cases").mkdir(parents=True, exist_ok=True)
@@ -132,43 +99,26 @@ def run_case(re: float) -> dict[str, Any]:
     row = {
         "reynolds": re,
         "mesh_level": MESH_LEVEL,
-        "mean_velocity": u_mean,
+        "mean_velocity": run.mean_velocity,
         "time_scale": t_ref,
-        "steady_drag": base.drag,
-        "steady_lift": base.lift,
+        "steady_drag": run.steady_forces.drag,
+        "steady_lift": run.steady_forces.lift,
         "final_lift_amplitude": float(0.5 * np.ptp(cl[t > t[-1] - 5 * t_ref])),
-        "diagnostics": asdict(result.diagnostics),
+        "diagnostics": asdict(run.diagnostics),
         "dolfinx": dolfinx.__version__,
     }
     (OUT / "cases" / f"Re{re:g}.json").write_text(json.dumps(row, indent=2) + "\n")
     return row
 
 
-def critical_reynolds(
-    re: np.ndarray[Any, Any], sigma: np.ndarray[Any, Any]
-) -> dict[str, float] | None:
-    """Zero crossing of σ(Re), estimated two ways.
+def critical_reynolds(re: Any, sigma: Any) -> dict[str, float] | None:
+    """Zero crossing of σ(Re); see ``opencfd.evaluation.critical_reynolds``."""
+    from opencfd.evaluation import critical_reynolds as estimate
 
-    * ``quadratic``: root of a quadratic fit through the four points nearest the sign
-      change (σ(Re) is slightly curved over the sampled range).
-    * ``bracket``: linear interpolation between the two points bracketing the change.
-
-    Their difference (``spread``) is a rough uncertainty of the estimate, on top of mesh
-    error.
-    """
-    order = np.argsort(re)
-    re, sigma = re[order], sigma[order]
-    change = np.flatnonzero(np.diff(np.sign(sigma)) > 0)
-    if change.size == 0:
+    est = estimate(re, sigma)
+    if est is None:
         return None
-    k = int(change[0])
-    bracket = float(re[k] - sigma[k] * (re[k + 1] - re[k]) / (sigma[k + 1] - sigma[k]))
-    lo = max(0, min(k - 1, len(re) - 4))
-    coeffs = np.polyfit(re[lo : lo + 4], sigma[lo : lo + 4], 2)
-    roots = [float(r.real) for r in np.roots(coeffs) if abs(r.imag) < 1e-12]
-    in_bracket = [r for r in roots if re[k] <= r <= re[k + 1]]
-    quadratic = in_bracket[0] if in_bracket else bracket
-    return {"quadratic": quadratic, "bracket": bracket, "spread": abs(quadratic - bracket)}
+    return {"quadratic": est.quadratic, "bracket": est.bracket, "spread": est.spread}
 
 
 def git_sha() -> str:
