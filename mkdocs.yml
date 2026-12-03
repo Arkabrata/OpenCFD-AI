@@ -43,5 +43,7 @@ nav:
       - 0008 Derived quantities: adr/0008-derived-quantities.md
       - 0009 Licensing: adr/0009-licensing.md
       - 0010 Steady solver details: adr/0010-steady-solver-details.md
+      - 0011 Transient scheme: adr/0011-transient-scheme.md
+      - 0012 Reynolds ranges: adr/0012-reynolds-ranges.md
   - Research:
       - Reading list: research/reading-list.md

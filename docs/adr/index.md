@@ -20,5 +20,7 @@ old one.
 | [0008](0008-derived-quantities.md) | Derived quantities and forces computed from predicted fields | Accepted |
 | [0009](0009-licensing.md) | Apache-2.0 core; copyleft tools isolated | Accepted |
 | [0010](0010-steady-solver-details.md) | Steady solver details and mesh family | Accepted |
+| [0011](0011-transient-scheme.md) | Transient scheme: monolithic semi-implicit BDF2/EXT2 | Accepted |
+| [0012](0012-reynolds-ranges.md) | Reynolds-number ranges for the steady and transient datasets | Accepted |
 
 **Template:** Status · Context · Decision · Alternatives considered · Consequences.

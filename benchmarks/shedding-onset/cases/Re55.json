@@ -1,0 +1,23 @@
+{
+  "reynolds": 55.0,
+  "mesh_level": 1,
+  "mean_velocity": 0.5499999999999999,
+  "steady_drag": 3.5654473918920755,
+  "steady_lift": -0.011368273120966334,
+  "growth_rate_per_s": 0.2742981126491187,
+  "growth_rate_convective": 0.04987238411802159,
+  "fit_r_squared": 0.9999993563481104,
+  "fit_cycles": 8,
+  "final_lift_amplitude": 0.052739980845155854,
+  "diagnostics": {
+    "reynolds_number": 54.99999999999999,
+    "mean_velocity": 0.5499999999999999,
+    "dt": 0.0036363636363636372,
+    "num_steps": 3000,
+    "num_cells": 14150,
+    "num_dofs": 64605,
+    "wall_time_s": 2812.488828875008,
+    "max_cfl": 1.0803936519381583
+  },
+  "dolfinx": "0.11.0"
+}
