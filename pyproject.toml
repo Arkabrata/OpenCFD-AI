@@ -37,6 +37,11 @@ train = [
   "hydra-core>=1.3",
   "mlflow>=3.0",
 ]
+# Test-time oracle for the from-scratch FNO (ADR-0005, ADR-0017); MIT licence. Pinned
+# because the equivalence test maps our weights onto this version's parameter layout.
+oracle = [
+  "neuraloperator==2.0.0",
+]
 dev = [
   "matplotlib>=3.8",
   "pytest>=8",
@@ -102,7 +107,7 @@ files = ["src", "tests"]
 # SciPy and h5py ship without inline types.
 [[tool.mypy.overrides]]
 module = [
-  "dolfinx.*", "ufl.*", "basix.*", "gmsh", "mpi4py.*", "petsc4py.*",
+  "dolfinx.*", "ufl.*", "basix.*", "gmsh", "mpi4py.*", "petsc4py.*", "neuralop.*",
   # Untyped core dependencies.
   "scipy.*", "h5py.*",
 ]

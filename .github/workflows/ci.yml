@@ -58,6 +58,11 @@ jobs:
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[dev,train]"
+      - name: Install the FNO test oracle (one Python version is enough)
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install -e ".[oracle]"
+          python -c "import neuralop; print('neuraloperator', neuralop.__version__)"
       - name: Check the training stack imports (its tests would otherwise skip silently)
         run: python -c "import torch, hydra, mlflow; print(torch.__version__, hydra.__version__, mlflow.__version__)"
       - name: Pytest (core and training; solver tests run in the `sim` job)

@@ -1,6 +1,7 @@
 """``opencfd-train``: train a model on a dataset from one Hydra command.
 
     opencfd-train                                   # U-Net on steady-v1, default schedule
+    opencfd-train model=fno                         # Fourier Neural Operator
     opencfd-train train.epochs=50 train.seed=1      # overrides
     opencfd-train train=smoke data.limit_train=64   # quick end-to-end check
     opencfd-train -m train.seed=0,1,2               # three seeds (multirun)
@@ -24,6 +25,7 @@ from omegaconf import DictConfig, OmegaConf
 
 from opencfd.data.encoding import Normalisation
 from opencfd.data.torch_dataset import SteadyFieldDataset
+from opencfd.models.fno import FNO, FNOConfig
 from opencfd.models.unet import UNet, UNetConfig, count_parameters
 from opencfd.training.tracking import MLflowTracker, NullTracker, Tracker, flatten
 from opencfd.training.trainer import TrainConfig, Trainer
@@ -36,6 +38,8 @@ def build_model(cfg: DictConfig) -> torch.nn.Module:
     params: dict[str, Any] = {str(k): v for k, v in container.items() if k != "name"}
     if cfg.name == "unet":
         return UNet(UNetConfig(**params))
+    if cfg.name == "fno":
+        return FNO(FNOConfig(**params))
     raise ValueError(f"unknown model {cfg.name!r}")
 
 

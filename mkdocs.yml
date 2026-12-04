@@ -49,6 +49,7 @@ nav:
       - 0014 Steady range revision: adr/0014-steady-range-revision.md
       - 0015 Training stack: adr/0015-training-stack.md
       - 0016 Evaluation protocol: adr/0016-evaluation-protocol.md
+      - 0017 FNO design: adr/0017-fno-design.md
   - Datasets:
       - steady-v1: datasets/steady-v1.md
   - Research:
