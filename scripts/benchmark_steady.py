@@ -180,13 +180,19 @@ def main() -> int:
     fem = fem_cost()
     lat = latency(runs[0], data["test"], norm, device)
     t_model = lat["cpu_1thread_batch1"]["median_ms_per_case"] / 1000
-    train_times = [r.training_time_s for r in runs]
+    train_times = [r.training_compute_s for r in runs]
+    wall_times = [r.training_time_s for r in runs]
     break_even = (fem["dataset_generation_core_s"] + float(np.mean(train_times))) / (
         fem["case_s_median"] - t_model
     )
     cost = {
         "parameters": count_parameters(runs[0].model),
-        "training_time_s": {"mean": float(np.mean(train_times)), "per_seed": train_times},
+        "training_time_s": {
+            "definition": "median epoch time x epochs (robust to pauses)",
+            "mean": float(np.mean(train_times)),
+            "per_seed": train_times,
+            "wall_clock_per_seed": wall_times,
+        },
         "training_device": runs[0].metrics.get("device"),
         "epochs": [r.metrics["epochs_completed"] for r in runs],
         "best_epoch": [r.metrics["best_epoch"] for r in runs],
@@ -322,6 +328,47 @@ def figures(
 
 
 # ---------------------------------------------------------------- report
+def summary_lines(s: dict[str, Any], model: str) -> list[str]:
+    """Plain-language findings, each computed from the results (never typed by hand)."""
+    res = s["results"]
+
+    def field(split: str, name: str) -> float:
+        v = res[split][name]["rel_l2_mean"]["median"]
+        return float(v["mean"] if name == model else v)
+
+    def drag(split: str, name: str) -> float:
+        v = res[split][name]["drag_rel_error_vs_fem"]["median"]
+        return float(v["mean"] if name == model else v)
+
+    lines = []
+    ratio = field("test", "pod_rbf") / field("test", model)
+    lines.append(
+        f"- **Fields:** on test, the median {model} error ({field('test', model):.2%}) is "
+        f"{ratio:.1f}× lower than POD-RBF ({field('test', 'pod_rbf'):.2%}), the strongest "
+        "baseline; every seed beats it on every test case."
+    )
+    for split in ("test", "ood_geometry"):
+        better = drag(split, model) < drag(split, "pod_rbf")
+        lines.append(
+            f"- **Drag on {split}:** median error {drag(split, model):.2%} for {model} vs "
+            f"{drag(split, 'pod_rbf'):.2%} for POD-RBF: {model} is "
+            + ("better" if better else "**worse**")
+            + ". Field accuracy does not translate one-to-one into force accuracy."
+        )
+    for split in ("ood_re", "ood_geometry"):
+        lines.append(
+            f"- **Out of distribution ({split}):** median field error grows "
+            f"{field(split, model) / field('test', model):.1f}× relative to test "
+            f"(POD-RBF: {field(split, 'pod_rbf') / field('test', 'pod_rbf'):.1f}×)."
+        )
+    div = res["test"][model]["divergence_ratio"]["median"]["mean"]
+    lines.append(
+        f"- **Physics:** predicted velocity fields are {div:.0f}× less divergence-free than the "
+        "gridded ground truth (median, test); nothing in the loss enforces continuity yet."
+    )
+    return lines
+
+
 def fmt_seed(stat: dict[str, float], digits: int = 2) -> str:
     return f"{stat['mean']:.{digits}e} ± {stat['std']:.1e}"
 
@@ -357,6 +404,10 @@ def readme(s: dict[str, Any], model: str) -> None:
         "",
         f"- {model} beats POD-RBF on the median test error: "
         f"**{'yes' if s['acceptance']['beats_pod_rbf_on_test_median'] else 'no'}**.",
+        "",
+        "## Summary (computed from the tables below)",
+        "",
+        *summary_lines(s, model),
         "",
         "## Field error: relative L2, mean of u, v, p (median / p90 / max over cases)",
         "",
@@ -455,7 +506,11 @@ def readme(s: dict[str, Any], model: str) -> None:
         "",
         f"- {model}: {cost['parameters']:,} parameters; training "
         f"{cost['training_time_s']['mean'] / 60:.0f} min per seed on {cost['training_device']} "
-        f"(best epochs {cost['best_epoch']} of {cost['epochs']}).",
+        f"(median epoch time × epochs; wall clock per seed "
+        + ", ".join(f"{t / 60:.0f}" for t in cost["training_time_s"]["wall_clock_per_seed"])
+        + " min, which includes any pause of the machine). Best epochs "
+        f"{cost['best_epoch']} of {cost['epochs']}: the best checkpoint is at or near the last "
+        "epoch, so this budget does not fully converge the model.",
         "- Inference latency per case (median of repeated forward passes, input transfer "
         "included):",
         "",

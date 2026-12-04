@@ -41,7 +41,13 @@ class TrainedRun:
 
     @property
     def training_time_s(self) -> float:
+        """Wall-clock training time: the sum of epoch times, including any pauses."""
         return float(sum(r["epoch_time_s"] for r in self.history))
+
+    @property
+    def training_compute_s(self) -> float:
+        """Median epoch time x epochs: robust to machine sleep or throttling mid-run."""
+        return float(np.median([r["epoch_time_s"] for r in self.history]) * len(self.history))
 
 
 def load_run(path: str | Path, checkpoint: str = "best.pt") -> TrainedRun:
