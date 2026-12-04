@@ -76,6 +76,9 @@ jobs:
       PYTHONFAULTHANDLER: "1"  # dump a traceback on fatal signals
       OMP_NUM_THREADS: "1"
       OPENCFD_REQUIRE_SIM: "1"  # solver tests fail, not skip, if dolfinx/gmsh are missing
+      # MPICH's UCX transport probes the runner's RDMA NIC (Azure MANA) and aborts in
+      # MPI_Init with "Address not valid". Single-process tests only need shared memory.
+      UCX_TLS: "self,sm,tcp"
     steps:
       - uses: actions/checkout@v7
       - uses: conda-incubator/setup-miniconda@v4
