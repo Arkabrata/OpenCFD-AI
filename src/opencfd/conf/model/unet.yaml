@@ -1,0 +1,4 @@
+name: unet
+base_channels: 32
+depth: 4
+groups: 8
