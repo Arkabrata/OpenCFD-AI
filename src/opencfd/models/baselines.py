@@ -149,3 +149,30 @@ class PODRBFBaseline:
         z = (coeffs @ self.modes.T + self.mean).reshape(len(params), *self.shape)
         f = z * self.ch_std[None, :, None, None] + self.ch_mean[None, :, None, None]
         return _apply_mask(f, masks)
+
+
+def select_pod_rbf(
+    train: tuple[Array, Array, Array],
+    val: tuple[Array, Array, Array],
+    modes: tuple[int, ...] = (32, 64, 128, 256, 512),
+) -> tuple[PODRBFBaseline, list[dict[str, float]]]:
+    """Fit POD-RBF for each mode count on ``train``; keep the best on ``val`` (mean rel. L2).
+
+    ``train`` and ``val`` are ``(params, fields, masks)``. The test split is never used
+    for this choice. Returns the selected (refitted) model and the sweep.
+    """
+    from opencfd.evaluation.metrics import relative_l2
+
+    sweep: list[dict[str, float]] = []
+    for k in modes:
+        model = PODRBFBaseline(energy=1.0, max_modes=k).fit(*train)
+        rel = relative_l2(model.predict(val[0], val[2]), val[1], val[2])
+        sweep.append(
+            {
+                "modes": float(k),
+                "captured_energy": model.captured_energy,
+                "val_rel_l2_mean": float(rel.mean()),
+            }
+        )
+    best = int(min(sweep, key=lambda r: r["val_rel_l2_mean"])["modes"])
+    return PODRBFBaseline(energy=1.0, max_modes=best).fit(*train), sweep
