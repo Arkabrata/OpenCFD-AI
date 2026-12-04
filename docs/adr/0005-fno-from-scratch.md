@@ -13,8 +13,8 @@ understanding of neural operators.
 
 ## Decision
 
-- Implement `SpectralConv2d` and `FNO2d` in `src/opencfd/models/fno/` from the paper's
-  equations. That covers:
+- Implement `SpectralConv2d` and `FNO` in `src/opencfd/models/fno.py` from the paper's
+  equations (one module; the design details are in ADR-0017). That covers:
   - `rfft2`;
   - the learnable complex weights on the retained low modes (both positive and negative
     frequency bands along the non-halved axis);
@@ -38,4 +38,5 @@ understanding of neural operators.
 - More code to test. In return, every design choice is ours and documented.
 - The oracle test protects against subtle bugs, for example dropping the
   negative-frequency modes.
-- The library's version and licence are recorded when the dev dependency is added.
+- The library's version and licence are recorded when the dev dependency is added:
+  `neuraloperator==2.0.0` (MIT), in the `oracle` extra.

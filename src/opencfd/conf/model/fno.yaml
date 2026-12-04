@@ -1,0 +1,13 @@
+# Fourier Neural Operator (ADR-0017). Retained modes are frequencies, not grid cells, so
+# the same weights run on 256x48, 512x96 and 1024x192 grids.
+name: fno
+width: 32
+modes_y: 12
+modes_x: 24
+layers: 4
+lifting_ratio: 2.0
+projection_ratio: 2.0
+channel_mlp: true
+channel_mlp_expansion: 0.5
+padding: 0.1
+fast_fft_size: true
