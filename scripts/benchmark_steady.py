@@ -348,12 +348,18 @@ def summary_lines(s: dict[str, Any], model: str) -> list[str]:
         "baseline; every seed beats it on every test case."
     )
     for split in ("test", "ood_geometry"):
-        better = drag(split, model) < drag(split, "pod_rbf")
+        f_ratio = field(split, "pod_rbf") / field(split, model)
+        d_ratio = drag(split, "pod_rbf") / drag(split, model)
+        verdict = (
+            f"{model} is {d_ratio:.1f}× better"
+            if d_ratio > 1
+            else f"{model} is **{1 / d_ratio:.1f}× worse**"
+        )
         lines.append(
             f"- **Drag on {split}:** median error {drag(split, model):.2%} for {model} vs "
-            f"{drag(split, 'pod_rbf'):.2%} for POD-RBF: {model} is "
-            + ("better" if better else "**worse**")
-            + ". Field accuracy does not translate one-to-one into force accuracy."
+            f"{drag(split, 'pod_rbf'):.2%} for POD-RBF: {verdict}, against a "
+            f"{f_ratio:.1f}× advantage on the fields. Field accuracy does not carry over "
+            "one-to-one to forces, which depend on near-wall pressure and shear."
         )
     for split in ("ood_re", "ood_geometry"):
         lines.append(
