@@ -25,5 +25,6 @@ old one.
 | [0013](0013-steady-dataset-design.md) | Steady dataset v1: parameter space, splits and generation | Accepted |
 | [0014](0014-steady-range-revision.md) | Steady Reynolds range lowered to [10, 30] | Accepted (supersedes the steady range of 0012) |
 | [0015](0015-training-stack.md) | Model inputs, loss, baselines and the training loop | Accepted |
+| [0016](0016-evaluation-protocol.md) | Evaluation protocol for model benchmarks | Accepted |
 
 **Template:** Status · Context · Decision · Alternatives considered · Consequences.

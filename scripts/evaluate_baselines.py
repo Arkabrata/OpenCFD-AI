@@ -29,7 +29,12 @@ from opencfd.data.io import SplitReader
 from opencfd.evaluation.forces import PRIMARY_BOX, control_volume_forces
 from opencfd.evaluation.metrics import relative_l2, summarise
 from opencfd.geometry import DFG_CHANNEL, CartesianGrid
-from opencfd.models.baselines import MeanFieldBaseline, NearestNeighbourBaseline, PODRBFBaseline
+from opencfd.models.baselines import (
+    MeanFieldBaseline,
+    NearestNeighbourBaseline,
+    PODRBFBaseline,
+    select_pod_rbf,
+)
 
 DATA = Path("data/steady-v1")
 OUT = Path("benchmarks/baselines-steady-v1")
@@ -86,19 +91,12 @@ def main() -> int:
     val = load("val")
     # POD-RBF model selection on the validation split only (the test split is never used
     # for choices): number of modes, by mean relative L2.
-    sweep = []
-    for k in POD_MODES:
-        m = PODRBFBaseline(energy=1.0, max_modes=k).fit(
-            train["params"], train["fields"], train["mask"]
-        )
-        rel = relative_l2(m.predict(val["params"], val["mask"]), val["fields"], val["mask"])
-        sweep.append(
-            {"modes": k, "captured_energy": m.captured_energy, "val_rel_l2_mean": float(rel.mean())}
-        )
-        print(
-            f"POD-RBF {k:4d} modes: val mean rel L2 {sweep[-1]['val_rel_l2_mean']:.4e}", flush=True
-        )
-    best_modes = min(sweep, key=lambda r: r["val_rel_l2_mean"])["modes"]
+    pod, sweep = select_pod_rbf(
+        (train["params"], train["fields"], train["mask"]),
+        (val["params"], val["fields"], val["mask"]),
+        POD_MODES,
+    )
+    best_modes = pod.n_modes
     del val
     models = [
         MeanFieldBaseline(),
@@ -216,7 +214,7 @@ def readme(s: dict[str, Any], names: list[str]) -> None:
         f"training variance), {s['pod']['kernel']} RBF in (log Re, D, cx, cy) scaled to [0, 1]. "
         "The mode count was chosen on the validation split (mean relative L2): "
         + ", ".join(
-            f"{r['modes']} → {r['val_rel_l2_mean']:.4f}" for r in s["pod"]["selection_on_val"]
+            f"{r['modes']:.0f} → {r['val_rel_l2_mean']:.4f}" for r in s["pod"]["selection_on_val"]
         )
         + ". Accuracy plateaus beyond ~64 modes: the RBF interpolation of the coefficients, "
         "not the basis, limits it.",

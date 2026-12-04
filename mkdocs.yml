@@ -48,6 +48,7 @@ nav:
       - 0013 Steady dataset design: adr/0013-steady-dataset-design.md
       - 0014 Steady range revision: adr/0014-steady-range-revision.md
       - 0015 Training stack: adr/0015-training-stack.md
+      - 0016 Evaluation protocol: adr/0016-evaluation-protocol.md
   - Datasets:
       - steady-v1: datasets/steady-v1.md
   - Research:

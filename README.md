@@ -115,7 +115,8 @@ Non-neural baselines and model training on steady-v1 (core and training environm
 python scripts/evaluate_baselines.py          # writes benchmarks/baselines-steady-v1/
 opencfd-train                                 # U-Net, default config (outputs/, mlruns/)
 opencfd-train train=smoke data.limit_train=64 # end-to-end check in a minute
-opencfd-train -m train.seed=0,1,2             # several seeds
+opencfd-train -m train.seed=0,1,2 train.epochs=100   # three seeds (Hydra multirun)
+python scripts/benchmark_steady.py --runs multirun/steady-v1/<timestamp>
 mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db
 ```
 
